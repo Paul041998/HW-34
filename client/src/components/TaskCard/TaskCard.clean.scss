@@ -1,0 +1,126 @@
+@use "../../styles/variables" as *;
+
+.TaskCard {
+  min-width: 200px;
+  background: $card-bg;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 14px rgba(47, 47, 78, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 10px 20px rgba(47, 47, 78, 0.1);
+    transform: translateY(-4px);
+    cursor: pointer;
+  }
+}
+
+.TaskCard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.TaskCard__meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.TaskCard__status {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  &--todo {
+    background-color: #f0f0f0;
+    color: #666;
+  }
+
+  &--in-progress {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+
+  &--done {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &--blocked {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+}
+
+.TaskCard__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.TaskCard__actions button {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-transform: capitalize;
+
+  &:first-child {
+    background-color: #3498db;
+    color: #fff;
+    border: 1px solid #2980b9;
+
+    &:hover {
+      background-color: #2980b9;
+      box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background-color: #1f5f8f;
+      transform: translateY(0);
+    }
+  }
+
+  &:last-child {
+    background-color: #e74c3c;
+    color: #fff;
+    border: 1px solid #c0392b;
+
+    &:hover {
+      background-color: #c0392b;
+      box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background-color: #a93226;
+      transform: translateY(0);
+    }
+  }
+}
+
+.TaskCard h3 {
+  margin: 0;
+  font-size: 1rem;
+  flex: 1;
+}
+
+.TaskCard p {
+  color: $muted;
+  font-size: 0.9rem;
+}
